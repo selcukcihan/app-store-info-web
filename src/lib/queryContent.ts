@@ -12,11 +12,7 @@ export type QueryPageModel = {
 	email: string;
 	errorMessage?: string;
 	kind: PageKind;
-	otherPageHref: string;
-	otherPageLabel: string;
-	pageHref: string;
 	sampleHref: string;
-	sampleLabel: string;
 	sections: Section[];
 	title: string;
 };
@@ -96,7 +92,6 @@ export function getQueryPageModel(url: URL, kind: PageKind): QueryPageModel {
 	const appName = normalizeText(url.searchParams.get("app"));
 	const email = normalizeText(url.searchParams.get("email")).toLowerCase();
 	const sampleHref = buildHref(kind, SAMPLE_APP_NAME, SAMPLE_EMAIL);
-	const otherKind: PageKind = kind === "support" ? "privacy" : "support";
 	const hasValidEmail = EMAIL_PATTERN.test(email);
 	const hasValidParams = Boolean(appName) && hasValidEmail;
 
@@ -108,11 +103,7 @@ export function getQueryPageModel(url: URL, kind: PageKind): QueryPageModel {
 			errorMessage:
 				"Add both query parameters to the URL: `app` for the app name and `email` for a valid contact address.",
 			kind,
-			otherPageHref: buildHref(otherKind, SAMPLE_APP_NAME, SAMPLE_EMAIL),
-			otherPageLabel: `Open sample ${otherKind} page`,
-			pageHref: sampleHref,
 			sampleHref,
-			sampleLabel: `Try sample ${kind} page`,
 			sections: [],
 			title: `Missing parameters for ${kind} page`,
 		};
@@ -131,11 +122,7 @@ export function getQueryPageModel(url: URL, kind: PageKind): QueryPageModel {
 				: `Privacy information for ${appName}.`,
 		email,
 		kind,
-		otherPageHref: buildHref(otherKind, appName, email),
-		otherPageLabel: kind === "support" ? "Open privacy page" : "Open support page",
-		pageHref: buildHref(kind, appName, email),
 		sampleHref,
-		sampleLabel: `Example ${kind} link`,
 		sections,
 		title: kind === "support" ? `Support for ${appName}` : `Privacy Policy for ${appName}`,
 	};
