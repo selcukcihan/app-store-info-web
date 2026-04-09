@@ -1,17 +1,112 @@
 ---
+import { buildPreviewHref, sampleQuery } from "../lib/queryContent";
+import SiteLayout from "../layouts/SiteLayout.astro";
 
+const supportHref = buildPreviewHref("support", sampleQuery.appName, sampleQuery.email);
+const privacyHref = buildPreviewHref("privacy", sampleQuery.appName, sampleQuery.email);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<SiteLayout
+	title="App Store Info Pages"
+	description="Generate generic support and privacy pages from only an app name and email address."
+>
+	<main class="page-frame grid">
+		<div class="grid">
+			<p class="eyebrow">Query-Driven Utility</p>
+			<h1>Support and privacy pages from two inputs.</h1>
+			<p class="hero-copy">
+				Enter an app name and a support email to generate reusable App Store-ready
+				support and privacy links. The pages are rendered directly from query
+				parameters, so no app data is stored.
+			</p>
+		</div>
+
+		<section class="actions">
+			<article class="card grid">
+				<h2>Generate links</h2>
+				<label>
+					App name
+					<input id="app-input" name="app" value={sampleQuery.appName} />
+				</label>
+				<label>
+					Support email
+					<input
+						id="email-input"
+						name="email"
+						type="email"
+						value={sampleQuery.email}
+					/>
+				</label>
+				<p class="muted">
+					Preview the generated pages instantly. The query string is the source of
+					truth.
+				</p>
+			</article>
+
+			<article class="card grid">
+				<h2>Public links</h2>
+				<div class="grid">
+					<div class="grid">
+						<h3>Support URL</h3>
+						<p id="support-url" class="code-line">{supportHref}</p>
+					</div>
+					<div class="grid">
+						<h3>Privacy URL</h3>
+						<p id="privacy-url" class="code-line">{privacyHref}</p>
+					</div>
+				</div>
+				<div class="link-grid">
+					<a id="support-link" class="link-button" href={supportHref}>Open support page</a>
+					<a id="privacy-link" class="link-button secondary" href={privacyHref}>
+						Open privacy page
+					</a>
+				</div>
+			</article>
+		</section>
+
+		<section class="section-grid">
+			<article class="section-card grid">
+				<h2>Support page content</h2>
+				<p>
+					Each support page uses the app name and email to render a generic contact
+					section, troubleshooting guidance, and a short checklist for support
+					requests.
+				</p>
+			</article>
+			<article class="section-card grid">
+				<h2>Privacy page content</h2>
+				<p>
+					Each privacy page stays intentionally broad and conservative, using the
+					same two inputs to render contact and policy update information without
+					claiming app-specific data practices.
+				</p>
+			</article>
+		</section>
+	</main>
+
+	<script is:inline>
+		const appInput = document.querySelector("#app-input");
+		const emailInput = document.querySelector("#email-input");
+		const supportLink = document.querySelector("#support-link");
+		const privacyLink = document.querySelector("#privacy-link");
+		const supportUrl = document.querySelector("#support-url");
+		const privacyUrl = document.querySelector("#privacy-url");
+
+		const updateLinks = () => {
+			const app = appInput.value.trim() || "Your App";
+			const email = emailInput.value.trim() || "support@example.com";
+			const params = new URLSearchParams({ app, email }).toString();
+			const nextSupportHref = `/support?${params}`;
+			const nextPrivacyHref = `/privacy?${params}`;
+
+			supportLink.href = nextSupportHref;
+			privacyLink.href = nextPrivacyHref;
+			supportUrl.textContent = nextSupportHref;
+			privacyUrl.textContent = nextPrivacyHref;
+		};
+
+		appInput.addEventListener("input", updateLinks);
+		emailInput.addEventListener("input", updateLinks);
+		updateLinks();
+	</script>
+</SiteLayout>

@@ -1,0 +1,7 @@
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"When submitting an iOS application on App Store, Apple wants you to provide two links: support & marketing. I want to build a web application which will be a utility web page that anyone with an iOS app can use to render support and marketing pages. I'll personally use this app to host the support/marketing pages for all of my apps. The content will be generic support & privacy stuff. What do you think? Let's brainstorm"}
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"Let's drop marketing, we can just have a privacy page instead."}
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"No, I want to stick with a two parameter version if possible: email and an app identifier or maybe name?"}
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"The pages will be dynamic, we can't expect users of the app to slugify their app names. So maybe using query parameters is a better idea. The user will have two pages: /support?email=foo&app=bar and another version for privacy"}
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"I want to go the easy way, no data storage needed, just two query parameters"}
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"Let's do the minimal of app and email. The content must be generic, english and use both email and the app name as appropriate."}
+{"timestamp":"2026-04-09T15:58:00+03:00","input":"Yes implement"}

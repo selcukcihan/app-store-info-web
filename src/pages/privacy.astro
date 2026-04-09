@@ -1,0 +1,17 @@
+---
+import QueryPage from "../components/QueryPage.astro";
+import { getQueryPageModel } from "../lib/queryContent";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+export const prerender = false;
+
+const model = getQueryPageModel(Astro.url, "privacy");
+
+if (model.errorMessage) {
+	Astro.response.status = 400;
+}
+---
+
+<SiteLayout title={model.title} description={model.description}>
+	<QueryPage model={model} />
+</SiteLayout>

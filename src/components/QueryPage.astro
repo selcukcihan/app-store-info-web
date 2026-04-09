@@ -1,0 +1,68 @@
+---
+import type { QueryPageModel } from "../lib/queryContent";
+
+interface Props {
+	model: QueryPageModel;
+}
+
+const { model } = Astro.props;
+---
+
+<main class="page-frame grid">
+	<div class="grid">
+		<p class="eyebrow">
+			{model.kind === "support" ? "Support Page" : "Privacy Page"}
+		</p>
+		<h1>{model.title}</h1>
+		<p class="hero-copy">{model.description}</p>
+		<div class="meta-row">
+			<span class="pill">{model.appName}</span>
+			<span class="pill">{model.email}</span>
+		</div>
+	</div>
+
+	{
+		model.errorMessage ? (
+			<section class="section-card error-card grid">
+				<h2>Missing query parameters</h2>
+				<p>{model.errorMessage}</p>
+				<p class="muted">
+					Example: <span class="code-line">{model.sampleHref}</span>
+				</p>
+				<div class="page-nav">
+					<a class="link-button" href={model.sampleHref}>{model.sampleLabel}</a>
+					<a class="link-button secondary" href="/">Back to generator</a>
+				</div>
+			</section>
+		) : (
+			<>
+				<section class="section-grid">
+					{model.sections.map((section) => (
+						<article class="section-card grid">
+							<h2>{section.title}</h2>
+							{section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+							{section.bullets && (
+								<ul>
+									{section.bullets.map((bullet) => <li>{bullet}</li>)}
+								</ul>
+							)}
+						</article>
+					))}
+				</section>
+
+				<section class="section-card grid">
+					<h2>Reusable link</h2>
+					<p>
+						This page is rendered directly from the query string. Reuse the same
+						URL anywhere you need a public {model.kind} page for {model.appName}.
+					</p>
+					<p class="code-line">{model.pageHref}</p>
+					<div class="page-nav">
+						<a class="link-button" href={model.otherPageHref}>{model.otherPageLabel}</a>
+						<a class="link-button secondary" href="/">Back to generator</a>
+					</div>
+				</section>
+			</>
+		)
+	}
+</main>
